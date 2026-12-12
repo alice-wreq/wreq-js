@@ -6,7 +6,7 @@ Fork of [sqdshguy/wreq-js](https://github.com/sqdshguy/wreq-js), published as
 | Layer                  | Source                                                                            | Base                                                               |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | JS/TS + Neon addon     | this repo                                                                         | upstream wreq-js **v3.2.0+** (`master` @ `6576746`)                |
-| Engine (`wreq`)        | [`alice-wreq/wreq-rust`](https://github.com/alice-wreq/wreq-rust), rev `21bca92c` | upstream wreq **v0.16.3**                                          |
+| Engine (`wreq`)        | [`alice-wreq/wreq-rust`](https://github.com/alice-wreq/wreq-rust), rev `655d535f` | upstream wreq **v0.16.3**                                          |
 | Profiles (`wreq-util`) | `vendor/wreq-util`                                                                | upstream wreq-util **0.2.1** + patches (`vendor/ALICE_PATCHES.md`) |
 
 ## What differs from upstream
@@ -21,9 +21,10 @@ Fork of [sqdshguy/wreq-js](https://github.com/sqdshguy/wreq-js), published as
    platform packages). `postinstall` downloads `wreq-js.<triple>.node` from the GitHub
    Release `v<version>` when missing (falls back to `latest`). `dist/` is committed so
    git-dependency installs work.
-5. **CI** — `build-release.yml`: darwin-arm64, linux-x64-gnu, linux-arm64-gnu,
-   win32-x64-msvc → GitHub Release; `npm publish` (OIDC) on `v*` tags. Upstream's
-   `test.yml` / `test-pr.yml` are kept (branch `main`).
+5. **CI** — Rust builds are disabled on GitHub Actions (`workflow_dispatch`-only) and
+   built directly on target-OS dev servers (darwin-arm64, linux-x64-gnu, linux-arm64-gnu,
+   win32-x64-msvc). `build-release.yml`, `test.yml`, and `test-pr.yml` no longer run on
+   push, tag, pull request, or `repository_dispatch`.
 
 ## Install
 
@@ -64,9 +65,9 @@ git merge upstream/master
 
 ## Release
 
-1. Bump `package.json` + `rust/Cargo.toml` version, `npm run build:ts`, commit `dist/`.
-2. `git tag -a vX.Y.Z -m vX.Y.Z && git push origin main vX.Y.Z`
-3. `build-and-release` builds natives, creates the Release, publishes npm.
+1. Bump `package.json`, `package-lock.json`, and `rust/Cargo.toml` version (plus `npm run build:ts` and commit `dist/` when TS changed).
+2. Merge to `main`, then create and push annotated tag `vX.Y.Z` on the merge commit (`[skip ci]`).
+3. Build the 4 native `.node` addons (`darwin-arm64`, `linux-x64-gnu`, `linux-arm64-gnu`, `win32-x64-msvc`) directly on target-OS dev servers (never in GitHub Actions) and upload them to GitHub Release `vX.Y.Z` with `gh release create`.
 
 ## License
 

@@ -1,9 +1,6 @@
 name: build-and-release
 
 on:
-  push:
-    branches: [main, master]
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       macos_only:
@@ -14,8 +11,6 @@ on:
         description: Publish an existing release tag to npm using its native assets (no rebuild)
         type: string
         default: ""
-  repository_dispatch:
-    types: [wreq-rust-updated]
 
 permissions:
   contents: write

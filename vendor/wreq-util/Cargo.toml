@@ -132,7 +132,7 @@ optional = true
 
 [dependencies.wreq]
 git = "https://github.com/alice-wreq/wreq-rust"
-rev = "21bca92c27a7acf7317c45acc3ccacfa79720f26"
+rev = "655d535fcb069fe775ef17ca72087a66a795b6ca"
 default-features = false
 
 [dependencies.zstd]
@@ -166,4 +166,4 @@ features = ["full"]
 
 [dev-dependencies.wreq]
 git = "https://github.com/alice-wreq/wreq-rust"
-rev = "21bca92c27a7acf7317c45acc3ccacfa79720f26"
+rev = "655d535fcb069fe775ef17ca72087a66a795b6ca"

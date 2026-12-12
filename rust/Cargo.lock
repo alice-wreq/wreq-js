@@ -113,8 +113,8 @@ dependencies = [
 
 [[package]]
 name = "btls"
-version = "0.5.6"
-source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.6#e683771a4e90aa0faa041840abdbf63062d14c60"
+version = "0.5.7"
+source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.7#cffd5f25ef8291ed332581f18c4389c57e3b36ca"
 dependencies = [
  "bitflags",
  "btls-sys",
@@ -125,8 +125,8 @@ dependencies = [
 
 [[package]]
 name = "btls-sys"
-version = "0.5.6"
-source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.6#e683771a4e90aa0faa041840abdbf63062d14c60"
+version = "0.5.7"
+source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.7#cffd5f25ef8291ed332581f18c4389c57e3b36ca"
 dependencies = [
  "bindgen",
  "cmake",
@@ -1470,8 +1470,8 @@ dependencies = [
 
 [[package]]
 name = "tokio-btls"
-version = "0.5.6"
-source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.6#e683771a4e90aa0faa041840abdbf63062d14c60"
+version = "0.5.7"
+source = "git+https://github.com/alice-wreq/btls?tag=alice-v0.5.7#cffd5f25ef8291ed332581f18c4389c57e3b36ca"
 dependencies = [
  "btls",
  "tokio",
@@ -1959,7 +1959,7 @@ dependencies = [
 [[package]]
 name = "wreq"
 version = "0.16.3"
-source = "git+https://github.com/alice-wreq/wreq-rust?rev=21bca92c27a7acf7317c45acc3ccacfa79720f26#21bca92c27a7acf7317c45acc3ccacfa79720f26"
+source = "git+https://github.com/alice-wreq/wreq-rust?rev=655d535fcb069fe775ef17ca72087a66a795b6ca#655d535fcb069fe775ef17ca72087a66a795b6ca"
 dependencies = [
  "btls",
  "btls-sys",
@@ -1998,7 +1998,7 @@ dependencies = [
 
 [[package]]
 name = "wreq-js"
-version = "3.2.3"
+version = "3.2.4"
 dependencies = [
  "anyhow",
  "btls",
