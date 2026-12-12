@@ -1,6 +1,6 @@
 [package]
 name = "wreq-js"
-version = "3.2.3"
+version = "3.2.4"
 edition = "2024"
 license = "MIT"
 authors = ["Oleksandr Herasymov", "will-work-for-meal"]
@@ -10,7 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # HTTP client with browser impersonation.
-wreq = { git = "https://github.com/alice-wreq/wreq-rust", rev = "21bca92c27a7acf7317c45acc3ccacfa79720f26", default-features = false, features = ["cookies-psl", "gzip", "brotli", "deflate", "zstd", "charset", "system-proxy", "socks", "ws", "stream", "webpki-roots", "tokio-rt"] }
+wreq = { git = "https://github.com/alice-wreq/wreq-rust", rev = "655d535fcb069fe775ef17ca72087a66a795b6ca", default-features = false, features = ["cookies-psl", "gzip", "brotli", "deflate", "zstd", "charset", "system-proxy", "socks", "ws", "stream", "webpki-roots", "tokio-rt"] }
 wreq-util = { path = "../vendor/wreq-util", features = ["emulation-serde", "tokio-rt", "emulation-compression"] }
 webpki-root-certs = "1.0.11"
 
@@ -50,7 +50,7 @@ serde_json = "1.0.154"
 wreq-util = { path = "../vendor/wreq-util", features = ["emulation-serde", "tokio-rt", "emulation-compression"] }
 
 [dev-dependencies]
-btls = { git = "https://github.com/alice-wreq/btls", tag = "alice-v0.5.6" }
+btls = { git = "https://github.com/alice-wreq/btls", tag = "alice-v0.5.7" }
 
 [profile.release]
 opt-level = 3
